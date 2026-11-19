@@ -24,10 +24,9 @@ const formatDate = (d: string | Date) =>
     day: "numeric",
   });
 
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spok.digital")
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spok.digital";
 
 /* ── Static params ── */
-
 
 /* ── Metadata ── */
 export async function generateMetadata({
@@ -55,7 +54,7 @@ export async function generateMetadata({
     keywords: post.metaKeywords ?? undefined,
     robots: post.noIndex ? "noindex,nofollow" : "index,follow",
     alternates: {
-      canonical: post.canonicalUrl?.startsWith("http")
+      canonical: post.canonicalUrl
         ? post.canonicalUrl
         : url,
     },
@@ -139,8 +138,6 @@ export default async function BlogPostPage({
   const post = await getPost(slug);
   if (!post) notFound();
 
-
-
   const { related, recent } = await getSidebarData(post.category, slug);
   const rt = readingTime(post.body);
   const url = `${BASE_URL}/blogs/${slug}`;
@@ -167,11 +164,11 @@ export default async function BlogPostPage({
     },
     image: post.coverImage
       ? {
-        "@type": "ImageObject",
-        url: post.coverImage,
-        width: 1200,
-        height: 630,
-      }
+          "@type": "ImageObject",
+          url: post.coverImage,
+          width: 1200,
+          height: 630,
+        }
       : undefined,
     keywords: post.metaKeywords ?? post.tags ?? undefined,
     articleSection: post.category ?? undefined,

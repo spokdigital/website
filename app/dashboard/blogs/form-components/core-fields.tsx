@@ -54,7 +54,7 @@ export const CoreFields = ({ formData, set, setFormData }: Props) => {
 
         <div className="flex items-center rounded-md border border-border bg-surface overflow-hidden focus-within:border-primary transition-colors">
           <span className="px-3 py-2 text-sm text-foreground-muted border-r border-border bg-surface select-none">
-            /blog/
+            /blogs/
           </span>
 
           <input

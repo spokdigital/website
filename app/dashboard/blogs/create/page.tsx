@@ -40,11 +40,10 @@ const RichTextEditor = dynamic(
 );
 
 // Set NEXT_PUBLIC_SITE_URL in your env (inlined at build time)
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spok.digital"
-).replace(/\/+$/, "");
+const SITE_URL = "https://www.spok.digital".replace(/\/+$/, "");
 
-const canonicalFor = (slug: string) => (slug ? `${SITE_URL}/blogs/${slug}` : "");
+const canonicalFor = (slug: string) =>
+  slug ? `${SITE_URL}/blogs/${slug}` : "";
 
 const slugify = (s: string) =>
   s
@@ -87,65 +86,65 @@ export default function NewBlogPostPage() {
 
   const set =
     (field: keyof FormData) =>
-      (
-        e: React.ChangeEvent<
-          HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-        >,
-      ) => {
-        const value =
-          e.target.type === "checkbox"
-            ? (e.target as HTMLInputElement).checked
-            : e.target.value;
+    (
+      e: React.ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) => {
+      const value =
+        e.target.type === "checkbox"
+          ? (e.target as HTMLInputElement).checked
+          : e.target.value;
 
-        if (field === "title") {
-          setFormData((prev) => {
-            const newTitle = value as string;
+      if (field === "title") {
+        setFormData((prev) => {
+          const newTitle = value as string;
 
-            // slug is "auto" if empty or still matches the previous title's slug
-            const slugIsAuto = !prev.slug || prev.slug === slugify(prev.title);
-            const slug = slugIsAuto ? slugify(newTitle) : prev.slug;
+          // slug is "auto" if empty or still matches the previous title's slug
+          const slugIsAuto = !prev.slug || prev.slug === slugify(prev.title);
+          const slug = slugIsAuto ? slugify(newTitle) : prev.slug;
 
-            // canonical is "auto" if empty or still matches the previous slug's URL
-            const canonicalIsAuto =
-              !prev.canonicalUrl || prev.canonicalUrl === canonicalFor(prev.slug);
+          // canonical is "auto" if empty or still matches the previous slug's URL
+          const canonicalIsAuto =
+            !prev.canonicalUrl || prev.canonicalUrl === canonicalFor(prev.slug);
 
-            return {
-              ...prev,
-              title: newTitle,
-              slug,
-              canonicalUrl: canonicalIsAuto
-                ? canonicalFor(slug)
-                : prev.canonicalUrl,
-              metaTitle: prev.metaTitle || newTitle,
-              ogTitle: prev.ogTitle || newTitle,
-            };
-          });
-        } else if (field === "slug") {
-          setFormData((prev) => {
-            const slug = slugify(value as string);
-
-            const canonicalIsAuto =
-              !prev.canonicalUrl || prev.canonicalUrl === canonicalFor(prev.slug);
-
-            return {
-              ...prev,
-              slug,
-              canonicalUrl: canonicalIsAuto
-                ? canonicalFor(slug)
-                : prev.canonicalUrl,
-            };
-          });
-        } else if (field === "excerpt") {
-          setFormData((prev) => ({
+          return {
             ...prev,
-            excerpt: value as string,
-            metaDescription: prev.metaDescription || (value as string),
-            ogDescription: prev.ogDescription || (value as string),
-          }));
-        } else {
-          setFormData((prev) => ({ ...prev, [field]: value }));
-        }
-      };
+            title: newTitle,
+            slug,
+            canonicalUrl: canonicalIsAuto
+              ? canonicalFor(slug)
+              : prev.canonicalUrl,
+            metaTitle: prev.metaTitle || newTitle,
+            ogTitle: prev.ogTitle || newTitle,
+          };
+        });
+      } else if (field === "slug") {
+        setFormData((prev) => {
+          const slug = slugify(value as string);
+
+          const canonicalIsAuto =
+            !prev.canonicalUrl || prev.canonicalUrl === canonicalFor(prev.slug);
+
+          return {
+            ...prev,
+            slug,
+            canonicalUrl: canonicalIsAuto
+              ? canonicalFor(slug)
+              : prev.canonicalUrl,
+          };
+        });
+      } else if (field === "excerpt") {
+        setFormData((prev) => ({
+          ...prev,
+          excerpt: value as string,
+          metaDescription: prev.metaDescription || (value as string),
+          ogDescription: prev.ogDescription || (value as string),
+        }));
+      } else {
+        setFormData((prev) => ({ ...prev, [field]: value }));
+      }
+    };
 
   const handleCoverImage = (file: File | null, url: string) => {
     setFormData((prev) => ({
