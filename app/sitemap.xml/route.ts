@@ -11,9 +11,15 @@ const staticRoutes = [
     { route: '/about', priority: 0.7 },
     { route: '/contact', priority: 0.7 },
     { route: '/blogs', priority: 0.7 },
-    { route: '/d2c', priority: 0.7 },
-    { route: '/website-landing', priority: 0.5 },
+    { route: '/shopify', priority: 0.7 },
     { route: '/Portfolio', priority: 0.5 },
+
+    { route: '/services/seo', priority: 0.5 },
+    { route: '/services/smm', priority: 0.5 },
+    { route: '/services/influencer-marketing', priority: 0.5 },
+    { route: '/services/web-development', priority: 0.5 },
+    { route: '/services/video-editing', priority: 0.5 },
+    { route: '/services/ugc-content-creation', priority: 0.5 },
 ]
 
 const toDate = (d: Date | string) => new Date(d).toISOString().split('T')[0]
