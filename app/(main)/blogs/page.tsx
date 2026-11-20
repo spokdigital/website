@@ -5,12 +5,21 @@ import { BlogClient } from "./components/blog-client";
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spok.digital";
+const PATH = "/blogs"; // change to "/blogs" if that's your route
+const URL = `${SITE_URL}${PATH}`;
+
+const TITLE = "Blog — Ideas That Inspire";
+const DESCRIPTION = "Read our latest articles, guides, and insights.";
+
 export const metadata: Metadata = {
-  title: "Blog — Ideas That Inspire",
-  description: "Read our latest articles, guides, and insights.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Blog — Ideas That Inspire",
-    description: "Read our latest articles, guides, and insights.",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
     type: "website",
   },
 };
@@ -65,13 +74,10 @@ async function getData() {
 export default async function BlogPage() {
   const { posts, categories, tags } = await getData();
   const latest = posts.slice(0, 3);
- 
 
   return (
     <div className="min-h-screen bg-background">
-      <BlogClient
-        posts={posts}
-      />
+      <BlogClient posts={posts} />
     </div>
   );
 }

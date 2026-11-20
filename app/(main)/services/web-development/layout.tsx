@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 
 const SITE_URL = "https://www.spok.digital";
-const PATH = "/services/website-development";
+const PATH = "/services/web-development";
 const URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "Website Development Agency in UAE | Spok Digital";

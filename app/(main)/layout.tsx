@@ -9,7 +9,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 
 const SITE_URL = "https://www.spok.digital";
-const PATH = "/shopify";
+const PATH = "/";
 const URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "Shopify Development Agency UAE | Store Design & Development";

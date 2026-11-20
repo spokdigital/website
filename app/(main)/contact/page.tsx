@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import BreadCrumb from "../App chunks/components/BreadCrumb";
 import Head from "next/head";
-import { BackgroundGradientAnimation } from "../App chunks/components/HeroGradient";
 import { SealCheck } from "@phosphor-icons/react";
 import Button from "../App chunks/components/Button";
 
