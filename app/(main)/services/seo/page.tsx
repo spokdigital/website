@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import SeoLanding from "./seo-services";
 
 const SITE_URL = "https://www.spok.digital";
-const PATH = "/seo-services";
+const PATH = "/seo";
 const URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "SEO Services in Dubai & UAE | Rank Higher, Get More Leads";

@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 
 const SITE_URL = "https://www.spok.digital";
-const PATH = "/services/social-media-marketing";
+const PATH = "/services/smm";
 const URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "Social Media Marketing Agency in UAE | Spok Digital";
@@ -42,9 +42,7 @@ export const metadata: Metadata = {
     siteName: "Spok Digital",
     type: "website",
     locale: "en_AE",
-    // Add an image (1200x630) here, or drop an opengraph-image.jpg
-    // file next to this layout and Next will wire it up automatically.
-    // images: [{ url: `${SITE_URL}/og/social-media-marketing.jpg`, width: 1200, height: 630, alt: TITLE }],
+     
   },
   twitter: {
     card: "summary_large_image",
