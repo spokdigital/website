@@ -1,6 +1,3 @@
-
-"use client";
-
 import { Star, ShoppingBag, Gauge, CreditCard, ArrowUpRight } from "lucide-react";
 import { Marquee } from "@/components/magicui/marquee";
 

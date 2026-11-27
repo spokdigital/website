@@ -1,18 +1,9 @@
-'use client'
 import StatsBar from "./StatsBar";
-import gsap from 'gsap'
 import LeadForm from "./Lead-form";
 import { ArrowUpRight } from "lucide-react";
+import BookCallButton from "@/app/d2c/comps/book-a-call";
 
 export default function Hero() {
-  const scrollToBooking = () => {
-    gsap.to(window, {
-      duration: 1.2,
-      scrollTo: "#booking",
-      ease: "power3.out",
-    });
-    window.fbq?.("track", "Contact", { content_name: "book_a_call" });
-  };
   return (
     <section className="pt-28">
       <div className="container">
@@ -24,21 +15,20 @@ export default function Hero() {
             </p>
 
             <h1 className="mt-5 max-w-3xl text-5xl font-semibold font-SplineSans leading-[1.1] tracking-tight text-foreground sm:text-6xl">
-              We Build <span className={'text-lime-400'}>Shopify</span> Stores That Convert &amp; Scale
+              We Build <span className="text-lime-400">Shopify</span> Stores That
+              Convert &amp; Scale
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/70">
-              UAE&apos;s leading Shopify development agency. Custom stores, landing pages, migrations, B2B
-              solutions — all built to maximize your revenue.
+              UAE&apos;s leading Shopify development agency. Custom stores,
+              landing pages, migrations, B2B solutions — all built to maximize
+              your revenue.
             </p>
 
-            <button
-              onClick={scrollToBooking}
-              className="text-white mt-3 flex items-center gap-2 rounded bg-primary px-7 py-[.6rem]"
-            >
+            <BookCallButton className="text-white mt-3 flex w-fit items-center gap-2 rounded bg-primary px-7 py-[.6rem]">
               <ArrowUpRight />
               Get started
-            </button>
+            </BookCallButton>
 
             <div className="mt-12 max-w-3xl">
               <StatsBar />

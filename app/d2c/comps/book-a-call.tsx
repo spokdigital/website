@@ -10,20 +10,26 @@ gsap.registerPlugin(ScrollToPlugin);
 type Props = {
   className?: string;
   children?: ReactNode;
+  offsetY?: number;
+  track?: boolean;
 };
 
 export default function BookCallButton({
   className = "text-white flex items-center gap-2 rounded bg-primary px-7 py-[.6rem]",
   children,
+  offsetY = 0,
+  track = true,
 }: Props) {
   const scrollToBooking = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     gsap.to(window, {
       duration: 1.2,
-      scrollTo: "#booking",
+      scrollTo: { y: "#booking", offsetY },
       ease: "power3.out",
     });
-    window.fbq?.("track", "Contact", { content_name: "book_a_call" });
+    if (track) {
+      window.fbq?.("track", "Contact", { content_name: "book_a_call" });
+    }
   };
 
   return (

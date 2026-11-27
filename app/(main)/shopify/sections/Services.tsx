@@ -1,23 +1,19 @@
-"use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowRightLeft, Building2, PenTool, Puzzle, SearchCheck, Store } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { services } from "@/lib/data";
 
-gsap.registerPlugin(ScrollTrigger);
+
 
 // Same order as `services` in lib/data
 const ICONS = [Store, PenTool, SearchCheck, ArrowRightLeft, Building2, Puzzle];
 
 
 export default function Services() {
-  const root = useRef<HTMLElement>(null);
+
 
   return (
-    <section ref={root} id="services" className="bg-white pt-16">
+    <section id="services" className="bg-white pt-16">
       <div className="container px-5">
         <SectionHeading
           label="What We Do"
