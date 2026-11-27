@@ -155,7 +155,7 @@ export default function RootLayout({
       <Suspense fallback={null}>
         <PixelPageView />
       </Suspense>
-      <Loading />
+
       <div className="w-full relative">
         <NavBar />
       </div>
