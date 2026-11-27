@@ -1,7 +1,4 @@
-"use client";
-import gsap from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-gsap.registerPlugin(ScrollToPlugin);
+
 
 type Stat = { value: string; label: string };
 
@@ -105,18 +102,6 @@ const CASE_STUDIES: {
 ];
 
 export default function TrustSection() {
-  const scrollTo = (target: string) => {
-    gsap.to(window, {
-      duration: 1.2,
-      scrollTo: { y: target, offsetY: 96 },
-      ease: "power3.out",
-    });
-  };
-
-  const scrollToBooking = () => {
-    scrollTo("#booking");
-    window.fbq?.("track", "Contact", { content_name: "book_a_call" });
-  };
 
   return (
     <section className="relative pt-16 pb-16 font-sans">

@@ -1,27 +1,13 @@
-"use client";
 import Image from "next/image";
-import { ArrowUpRight, Briefcase, DollarSign, Globe } from "lucide-react";
-import React from "react";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { Briefcase, DollarSign, Globe } from "lucide-react";
 import FloatingIcons from "./orbit";
-import gsap from "gsap";
-import LogoMarquee from "./logo-marquee";
-import LeadForm from "@/app/(main)/shopify/sections/Lead-form";
-gsap.registerPlugin(ScrollToPlugin);
+
+import BookCallButton from "../comps/book-a-call";
 
 const HeroSection = () => {
-  const scrollToBooking = () => {
-    gsap.to(window, {
-      duration: 1.2,
-      scrollTo: "#booking",
-      ease: "power3.out",
-    });
-    window.fbq?.("track", "Contact", { content_name: "book_a_call" });
-  };
-
   return (
     <div className="max-w-[94%]! mx-auto pb-4 pt-24 lg:pt-40">
-      {/* Two-column grid: copy left, form right */}
+      {/* Two-column grid: copy left, visual right */}
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-12">
         {/* Left */}
         <div className="min-w-0">
@@ -36,13 +22,7 @@ const HeroSection = () => {
           </p>
 
           <div className="mt-8 flex flex-col items-start gap-6">
-            <button
-              onClick={scrollToBooking}
-              className="text-white flex items-center gap-2 rounded bg-primary px-7 py-[.6rem]"
-            >
-              <ArrowUpRight />
-              Book a call
-            </button>
+            <BookCallButton />
 
             <ul className="flex flex-wrap items-center gap-y-3 text-gray-700">
               <li className="flex items-center gap-2 pr-4 border-r border-gray-300">
@@ -51,6 +31,7 @@ const HeroSection = () => {
                     alt="dubai flag"
                     src="/flag/dubai.png"
                     fill
+                    sizes="32px"
                     className="rounded object-cover"
                   />
                 </div>
@@ -77,8 +58,6 @@ const HeroSection = () => {
           <FloatingIcons />
         </div>
       </div>
-
-      
     </div>
   );
 };

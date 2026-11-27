@@ -338,3 +338,21 @@ html {
   margin-top: 2rem;
   /* consistent visual breathing room, not tied to line count */
 }
+
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}

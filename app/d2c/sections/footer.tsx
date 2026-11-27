@@ -1,12 +1,9 @@
-"use client";
 import Logo from "@/app/(main)/App chunks/components/Logo";
-import React from "react";
+
 import Link from "next/link";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import gsap from "gsap";
 import { Star } from "lucide-react";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-gsap.registerPlugin(ScrollToPlugin);
+import BookCallButton from "../comps/book-a-call";
 const navLinks = [
   { label: "Home", link: "/" },
   { label: "Services", link: "/" },
@@ -32,14 +29,6 @@ const socials = [
 ];
 
 export default function HackFirstFooter() {
-  const scrollToBooking = () => {
-    gsap.to(window, {
-      duration: 1.2,
-      scrollTo: "#booking",
-      ease: "power3.out",
-    });
-    window.fbq?.("track", "Contact", { content_name: "book_a_call" });
-  };
   return (
     <footer className="relative w-full bg-[#0a0a0a] text-white overflow-hidden">
       {/* Ambient glow */}
@@ -75,18 +64,19 @@ export default function HackFirstFooter() {
                 {/* Text */}
                 <p className="text-sm flex items-center gap-[3px] font-medium">
                   Highly Rated on{" "}
-                  <img src={"/landing/clutch-logo.png"} className="w-12" />
+                  <img
+                    src="/landing/clutch-logo.png"
+                    alt="Clutch"
+                    className="w-12"
+                  />
                 </p>
               </div>
             </Link>
           </div>
-          <button
-            onClick={scrollToBooking}
-            className="self-start md:self-center inline-flex items-center gap-2 px-6 py-3 rounded bg-primary hover:bg-red-600 text-white text-sm font-bold tracking-wide transition-all duration-200 hover:scale-105 active:scale-100 shrink-0"
-          >
+          <BookCallButton className="self-start md:self-center inline-flex items-center gap-2 px-6 py-3 rounded bg-primary hover:bg-red-600 text-white text-sm font-bold tracking-wide transition-all duration-200 hover:scale-105 active:scale-100 shrink-0">
             <span className="w-2 h-2 rounded-full bg-red-50/60 animate-pulse" />
             Book a free call
-          </button>
+          </BookCallButton>
         </div>
 
         {/* Main grid */}
@@ -103,6 +93,7 @@ export default function HackFirstFooter() {
                 <a
                   key={s.label}
                   href={s.href}
+                  aria-label={s.label}
                   className="text-xs text-white/30 hover:text-white border border-white/10 hover:border-white/30 px-3 py-1.5 rounded-full transition-all duration-200"
                 >
                   {s.icon}
@@ -146,7 +137,7 @@ export default function HackFirstFooter() {
                 info@spok.digital
               </a>
               <a
-                href="tel:+971 50 712 1707"
+                href="tel:+971507121707"
                 className="hover:text-white transition-colors duration-200"
               >
                 +971 50 712 1707
