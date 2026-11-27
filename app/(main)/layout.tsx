@@ -89,31 +89,31 @@ const structuredData = {
         itemListElement: [
           service(
             "Build New Shopify Store",
-            "Custom-built Shopify stores designed to convert from day one, tailored to your brand."
+            "Custom-built Shopify stores designed to convert from day one, tailored to your brand.",
           ),
           service(
             "Figma to Shopify",
-            "Pixel-perfect Figma designs converted into clean, performant, hand-coded Shopify themes."
+            "Pixel-perfect Figma designs converted into clean, performant, hand-coded Shopify themes.",
           ),
           service(
             "Shopify Audit",
-            "In-depth UX, performance and conversion audit with a clear roadmap to fix issues."
+            "In-depth UX, performance and conversion audit with a clear roadmap to fix issues.",
           ),
           service(
             "Platform Migration",
-            "Migration from Magento, WooCommerce, BigCommerce or any platform to Shopify with zero downtime."
+            "Migration from Magento, WooCommerce, BigCommerce or any platform to Shopify with zero downtime.",
           ),
           service(
             "B2B & Wholesale",
-            "Shopify Plus B2B solutions with custom pricing, bulk ordering and wholesale portals."
+            "Shopify Plus B2B solutions with custom pricing, bulk ordering and wholesale portals.",
           ),
           service(
             "Custom App Development",
-            "Bespoke Shopify apps that extend your store's functionality."
+            "Bespoke Shopify apps that extend your store's functionality.",
           ),
           service(
             "Speed Optimization",
-            "Core Web Vitals, image and asset compression, code clean-up and CDN/caching strategy."
+            "Core Web Vitals, image and asset compression, code clean-up and CDN/caching strategy.",
           ),
         ],
       },
@@ -134,7 +134,12 @@ const structuredData = {
       "@id": `${URL}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Shopify Development", item: URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Shopify Development",
+          item: URL,
+        },
       ],
     },
   ],
@@ -160,7 +165,7 @@ export default function RootLayout({
         <NavBar />
       </div>
       <ToTop />
-      <Template>{children}</Template>
+      {children}
       <Footer />
     </>
   );
