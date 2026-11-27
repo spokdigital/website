@@ -357,3 +357,18 @@ html {
   }
 }
 
+@keyframes nav-down {
+  from {
+    transform: translateY(-200px);
+  }
+}
+
+.animate-nav-down {
+  animation: nav-down 1s ease-in-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nav-down {
+    animation: none;
+  }
+}

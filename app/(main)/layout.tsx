@@ -2,7 +2,6 @@ import NavBar from "./App chunks/components/Navbar";
 import ToTop from "./App chunks/components/ToTop";
 import Footer from "./App chunks/components/Footer";
 
-import Loading from "./App chunks/components/Loader";
 import { MetaPixel } from "../lib/MetaPixel";
 import { PixelPageView } from "../lib/pageView";
 import { Suspense } from "react";

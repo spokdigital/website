@@ -1,12 +1,12 @@
 "use client";
-import React from "react";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Menu from "./Menu";
 import Button from "./SecondaryButton";
 import MobileMenu from "./MobileMenu";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+
 export const menu = [
   { title: "Home", link: "/" },
   { title: "Shopify Dev", link: "/shopify" },
@@ -15,85 +15,84 @@ export const menu = [
   { title: "Blogs", link: "/blogs" },
 ];
 
-const NavBar = () => {
+// Pages with a light background: dark logo and dark button text
+const LIGHT_PAGES = [
+  "/",
+  "/Portfolio",
+  "/About",
+  "/contact",
+  "/book-a-demo",
+  "/shopify",
+];
+const LIGHT_PREFIXES = ["/services", "/d2c", "/website-landing", "/blogs/"];
+
+// Applied only when JavaScript is disabled
+const NO_JS_CSS = `
+  .js-only { display: none !important; }
+  .HeadNavigation noscript { display: contents; }
+`;
+
+export default function NavBar() {
   const path = usePathname();
-  const renderPath = "/admin";
-  return !path.includes(renderPath) ? (
-    <div className="HeadNavigation  py-4 w-full absolute  top-0 left-0 z-99999 ">
-      <div
-        className={`flex justify-between items-center max-w-[94%]! mx-auto }`}
-      >
-        <motion.div
-          initial={{ y: -200 }}
-          animate={{ y: 0 }}
-          transition={{
-            delay: 0.2,
-            type: "linear",
-            ease: "easeInOut",
-            duration: 1,
-          }}
-          className=" relative z-9999999"
-        >
+
+  if (path.startsWith("/admin")) return null;
+
+  const isLight =
+    LIGHT_PAGES.includes(path) ||
+    LIGHT_PREFIXES.some((prefix) => path.startsWith(prefix));
+
+  return (
+    <div className="HeadNavigation py-4 w-full absolute top-0 left-0 z-99999">
+      <div className="flex justify-between items-center max-w-[94%]! mx-auto">
+        {/* Logo */}
+        <div className="animate-nav-down [animation-delay:0.2s] relative z-9999999">
           <Logo
-            source={
-              path === "/Portfolio" ||
-                path === "/" ||
-                path.startsWith("/services") ||
-                path === "/About" ||
-                path === "/contact" ||
-                path === "/book-a-demo" ||
-                path.startsWith("/d2c") ||
-                path.startsWith("/website-landing") ||
-                path === ('/shopify') ||
-                path.startsWith("/blogs/")
-                ? "/spok-balck.png"
-                : "/spok-white.png"
-            }
+            source={isLight ? "/spok-balck.png" : "/spok-white.png"}
             className="w-[110px] lg:w-[190px]!"
           />
-        </motion.div>
-        <motion.div
-          initial={{ y: -200 }}
-          animate={{ y: 0 }}
-          transition={{ type: "linear", ease: "easeInOut", duration: 1 }}
-          className="hidden xl:flex"
-        >
+        </div>
+
+        {/* Desktop menu */}
+        <div className="animate-nav-down hidden xl:flex">
           <Menu menu={menu} />
-        </motion.div>
-        <motion.div
-          initial={{ y: -200 }}
-          animate={{ y: 0 }}
-          className="hidden lg:flex lg:w-[230px]!  justify-end"
-          transition={{
-            delay: 0.2,
-            type: "linear",
-            ease: "easeInOut",
-            duration: 1,
-          }}
-        >
-          <Link href={"/contact"} className="hidden xl:block">
+        </div>
+
+        {/* Contact button */}
+        <div className="animate-nav-down [animation-delay:0.2s] hidden lg:flex lg:w-[230px]! justify-end">
+          <Link href="/contact" className="hidden xl:block">
             <Button
-              className={`${path.startsWith("/blogs/") ||
-                path.startsWith("/services") ||
-                path === "/Portfolio" ||
-                path === "/" ||
-                path === "/About" ||
-                path === "/d2c" ||
-                path === "/book-a-demo" ||
-                path === ('/shopify') ||
-                path === "/website-landing"
-                ? "text-black!"
-                : "text-white! border-gray-50/80"
-                }`}
+              className={
+                isLight ? "text-black!" : "text-white! border-gray-50/80"
+              }
             >
               Contact us
             </Button>
           </Link>
-        </motion.div>
-        <MobileMenu />
+        </div>
+
+        {/* Mobile menu: JavaScript enabled */}
+        <div className="js-only contents">
+          <MobileMenu />
+        </div>
+
+        {/* Mobile menu: JavaScript disabled */}
+        <noscript>
+          <style>{NO_JS_CSS}</style>
+          <details className="relative z-9999999 xl:hidden">
+            <summary className="cursor-pointer list-none rounded border border-gray-300 bg-white px-4 py-2 text-black">
+              Menu ▾
+            </summary>
+            <nav className="absolute right-0 mt-2 flex w-56 flex-col gap-3 rounded-lg bg-white p-4 text-black shadow-lg">
+              {menu.map((item) => (
+                <Link key={item.link} href={item.link}>
+                  {item.title}
+                </Link>
+              ))}
+              <Link href="/contact">Contact us</Link>
+            </nav>
+          </details>
+        </noscript>
       </div>
     </div>
-  ) : null;
-};
-
-export default NavBar;
+  );
+}
