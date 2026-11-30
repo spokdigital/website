@@ -1,6 +1,7 @@
 import NavBar from "./App chunks/components/Navbar";
 import ToTop from "./App chunks/components/ToTop";
 import Footer from "./App chunks/components/Footer";
+import ImportantLinks from "./App chunks/components/ImportantLinks";
 
 import { MetaPixel } from "../lib/MetaPixel";
 import { PixelPageView } from "../lib/pageView";
@@ -166,6 +167,7 @@ export default function RootLayout({
       <ToTop />
       {children}
       <Footer />
+      <ImportantLinks />
     </>
   );
 }

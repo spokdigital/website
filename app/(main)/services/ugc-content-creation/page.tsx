@@ -1,20 +1,12 @@
-"use client";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import {
   ArrowRight,
   TrendingUp,
-  Target,
   Zap,
   BarChart2,
   CheckCircle,
   Users,
   Layers,
-  Megaphone,
-  RefreshCw,
-  Star,
   Instagram,
   Youtube,
   Twitter,
@@ -28,17 +20,15 @@ import {
   Search,
   PenTool,
   Eye,
-  Compass,
   EyeOff,
-  ThumbsDown,
 } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
+// Server component: no "use client", no GSAP, no canvas, no animations.
 
 function StatCard({ num, label }: { num: string; label: string }) {
   return (
     <div
-      className="stat-card opacity-0 relative overflow-hidden rounded-2xl p-5
+      className="relative overflow-hidden rounded-2xl p-5
                     bg-black/4 border border-black/[.07]
                     backdrop-blur-xs group hover:border-primary/30 transition-colors duration-500"
     >
@@ -85,115 +75,12 @@ function Tag({ children }: { children: React.ReactNode }) {
 }
 
 export default function SocialMediaLanding() {
-  const badgeRef = useRef<HTMLDivElement>(null);
-  const h1Ref = useRef<HTMLDivElement>(null);
-  const subRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(
-        badgeRef.current,
-        { opacity: 0, y: -20 },
-        { opacity: 1, y: 0, duration: 0.6 },
-      )
-        .fromTo(
-          h1Ref.current,
-          { opacity: 0, y: 60 },
-          { opacity: 1, y: 0, duration: 0.9 },
-          "-=0.3",
-        )
-        .fromTo(
-          subRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          "-=0.5",
-        )
-        .fromTo(
-          ctaRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          "-=0.4",
-        )
-        .fromTo(
-          statsRef.current?.querySelectorAll(".stat-card") ?? [],
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 },
-          "-=0.3",
-        );
-    });
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray(".reveal-up").forEach((el) => {
-        gsap.fromTo(
-          el as Element,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el as Element,
-              start: "top 88%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      });
-      gsap.utils.toArray(".reveal-stagger").forEach((group) => {
-        gsap.fromTo(
-          (group as Element).children,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.13,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: group as Element,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
   // ── Data ───────────────────────────────────────────────────────────────────
   const howSteps = [
-    {
-      icon: <Search size={20} />,
-      num: "01",
-      title: "Creator Matching",
-      desc: "We source UGC creators who match your brand voice, audience, and product positioning.",
-    },
-    {
-      icon: <PenTool size={20} />,
-      num: "02",
-      title: "Content Direction",
-      desc: "Hooks, scripts, and angles crafted to capture attention and drive action.",
-    },
-    {
-      icon: <Play size={20} />,
-      num: "03",
-      title: "Production",
-      desc: "Creators produce natural, platform-native videos that feel authentic and engaging.",
-    },
-    {
-      icon: <Layers size={20} />,
-      num: "04",
-      title: "Delivery",
-      desc: "Ad-ready creatives delivered in multiple formats, ready to scale across platforms.",
-    },
+    { icon: <Search size={20} />, num: "01", title: "Creator Matching", desc: "We source UGC creators who match your brand voice, audience, and product positioning." },
+    { icon: <PenTool size={20} />, num: "02", title: "Content Direction", desc: "Hooks, scripts, and angles crafted to capture attention and drive action." },
+    { icon: <Play size={20} />, num: "03", title: "Production", desc: "Creators produce natural, platform-native videos that feel authentic and engaging." },
+    { icon: <Layers size={20} />, num: "04", title: "Delivery", desc: "Ad-ready creatives delivered in multiple formats, ready to scale across platforms." },
   ];
 
   const deliverables = [
@@ -215,21 +102,9 @@ export default function SocialMediaLanding() {
   ];
 
   const builtFor = [
-    {
-      icon: <Layers size={26} />,
-      label: "D2C & e-commerce brands",
-      image: "/services/ugc/D2C.jpg",
-    },
-    {
-      icon: <Users size={26} />,
-      label: "Brands running paid ads",
-      image: "/services/ugc/paid-advertising.webp",
-    },
-    {
-      icon: <Play size={26} />,
-      label: "Startups scaling with content",
-      image: "/services/ugc/startup.jpg",
-    },
+    { icon: <Layers size={26} />, label: "D2C & e-commerce brands", image: "/services/ugc/D2C.jpg" },
+    { icon: <Users size={26} />, label: "Brands running paid ads", image: "/services/ugc/paid-advertising.webp" },
+    { icon: <Play size={26} />, label: "Startups scaling with content", image: "/services/ugc/startup.jpg" },
   ];
 
   const platforms = [
@@ -242,36 +117,12 @@ export default function SocialMediaLanding() {
   ];
 
   const whySpok = [
-    {
-      icon: <Clock size={20} />,
-      title: "Fast turnaround",
-      desc: "UGC content delivered in days, not weeks.",
-    },
-    {
-      icon: <Eye size={20} />,
-      title: "Performance-first content",
-      desc: "Every video is built to convert, not just look good.",
-    },
-    {
-      icon: <Shield size={20} />,
-      title: "Flexible usage rights",
-      desc: "Use content across ads, landing pages, and social.",
-    },
-    {
-      icon: <Search size={20} />,
-      title: "Tested content angles",
-      desc: "We create multiple variations to find what works.",
-    },
-    {
-      icon: <MessageCircle size={20} />,
-      title: "End-to-end management",
-      desc: "We handle creators, scripts, and delivery.",
-    },
-    {
-      icon: <TrendingUp size={20} />,
-      title: "Built for scaling ads",
-      desc: "Content designed to plug directly into paid campaigns.",
-    },
+    { icon: <Clock size={20} />, title: "Fast turnaround", desc: "UGC content delivered in days, not weeks." },
+    { icon: <Eye size={20} />, title: "Performance-first content", desc: "Every video is built to convert, not just look good." },
+    { icon: <Shield size={20} />, title: "Flexible usage rights", desc: "Use content across ads, landing pages, and social." },
+    { icon: <Search size={20} />, title: "Tested content angles", desc: "We create multiple variations to find what works." },
+    { icon: <MessageCircle size={20} />, title: "End-to-end management", desc: "We handle creators, scripts, and delivery." },
+    { icon: <TrendingUp size={20} />, title: "Built for scaling ads", desc: "Content designed to plug directly into paid campaigns." },
   ];
 
   const secHead =
@@ -300,19 +151,17 @@ export default function SocialMediaLanding() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_.7fr] gap-4">
           <div className="relative ">
             <div
-              ref={badgeRef}
-              className="opacity-0 inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full
+              className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full
                           text-xs font-medium tracking-wide
                           bg-primary/8 border border-primary/25 text-primary
                           shadow-[0_0_24px_rgba(222,15,63,.15)]"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               UGC content that actually converts
             </div>
 
             <h1
-              ref={h1Ref}
-              className="opacity-0 font-grostek text-4xl lg:text-8xl
+              className="font-grostek text-4xl lg:text-8xl
                          leading-[0.92] tracking-tight mb-7 text-gray-800"
             >
               UGC Content
@@ -330,14 +179,16 @@ export default function SocialMediaLanding() {
             </h1>
 
             <p
-              ref={subRef}
-              className="opacity-0 text-gray-700 text-lg md:text-xl max-w-lg leading-relaxed mb-10 font-light"
+              className="text-gray-700 text-lg md:text-xl max-w-lg leading-relaxed mb-10 font-light"
             >
               Real people. Real content. We create platform-native UGC designed
               to feel organic — but built to perform like ads.
             </p>
 
-            <div ref={ctaRef} className="opacity-0 flex flex-wrap gap-3">
+            <div
+              className="flex flex-wrap gap-3"
+            >
+              {/* TODO: replace this <a> with your existing client "Book a Call" button component */}
               <a
                 href="#"
                 className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold
@@ -357,11 +208,7 @@ export default function SocialMediaLanding() {
             </div>
           </div>
         </div>
-
-        <div
-          ref={statsRef}
-          className="relative mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl"
-        >
+        <div className="relative mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl">
           {[
             ["500+", "UGC videos created"],
             ["3.2×", "Avg. ad performance lift"],
@@ -374,7 +221,7 @@ export default function SocialMediaLanding() {
       </section>
 
       <section className="container mt-7">
-        <div className="reveal-up mb-12">
+        <div className="mb-12">
           <Tag>Performance</Tag>
           <h2 className={secHead}>WHAT GROWTH</h2>
           <h2 className={`${secHead} mb-4`}>
@@ -386,7 +233,7 @@ export default function SocialMediaLanding() {
           </p>
         </div>
 
-        <div className="reveal-up grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           {/* ── Graph 1: Lead Growth ── */}
           <div className="relative rounded-2xl border border-black/[.07] bg-white/80 backdrop-blur-xs overflow-hidden p-6 md:p-8">
             <p className="text-[11px] font-medium uppercase tracking-[.12em] text-gray-400 mb-1">
@@ -469,7 +316,7 @@ export default function SocialMediaLanding() {
 
       {/* ──────────────────────── PROBLEM ───────────────────────────────────── */}
       <section className="container mt-20">
-        <div className="reveal-up">
+        <div>
           <Tag>The problem</Tag>
           <h2 className={`${secHead} mb-3`}>MOST BRANDS ARE</h2>
           <h2 className={`${secHead} mb-12`}>
@@ -477,7 +324,7 @@ export default function SocialMediaLanding() {
           </h2>
         </div>
 
-        <div className="reveal-stagger grid md:grid-cols-3 gap-3">
+        <div className="grid md:grid-cols-3 gap-3">
           {[
             {
               title: "Content that looks good, not performs",
@@ -518,13 +365,13 @@ export default function SocialMediaLanding() {
 
       {/* ──────────────────────── HOW WE DO IT ──────────────────────────────── */}
       <section className="container mt-20">
-        <div className="reveal-up mb-14">
+        <div className="mb-14">
           <Tag>Process</Tag>
           <h2 className={secHead}>HOW SPOK DIGITAL</h2>
           <h2 className={secHead}>WORKS</h2>
         </div>
 
-        <div className="reveal-stagger grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
           {howSteps.map((s) => (
             <Card key={s.title} className="p-6 ">
               <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -551,7 +398,7 @@ export default function SocialMediaLanding() {
       <section className=" mt-20 py-20 bg-black">
         <div className="container grid grid-cols-1 lg:grid-cols-2  gap-4">
           {" "}
-          <div className="reveal-up relative overflow-hidden rounded-2xl p-8 border bg-white/10 border-white/[.07] ">
+          <div className="relative overflow-hidden rounded-2xl p-8 border bg-white/10 border-white/[.07] ">
             <div
               className="absolute inset-0 opacity-[.03]"
               style={{
@@ -581,7 +428,7 @@ export default function SocialMediaLanding() {
               </div>
             </div>
           </div>
-          <div className="reveal-up rounded-2xl p-8 bg-primary relative overflow-hidden">
+          <div className="rounded-2xl p-8 bg-primary relative overflow-hidden">
             <span className="absolute -bottom-4 -right-2 text-white/30 font-display text-[96px] leading-none text-bg-primary/[.08] select-none pointer-events-none">
               ROI
             </span>
@@ -614,7 +461,7 @@ export default function SocialMediaLanding() {
 
       {/* ──────────────────────── PLATFORMS ─────────────────────────────────── */}
       <section className="container mt-20">
-        <div className="reveal-up mb-12 text-center">
+        <div className="mb-12 text-center">
           <Tag>Coverage</Tag>
           <h2 className={secHead}>PLATFORMS WE</h2>
           <h2 className={`${secHead} mb-4`}>
@@ -626,7 +473,7 @@ export default function SocialMediaLanding() {
           </p>
         </div>
 
-        <div className="reveal-stagger grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {platforms.map((p) => (
             <Card
               key={p.name}
@@ -646,7 +493,7 @@ export default function SocialMediaLanding() {
 
       {/* ──────────────────────── WHY SPOK ──────────────────────────────────── */}
       <section className="container mt-20">
-        <div className="reveal-up mb-14">
+        <div className="mb-14">
           <Tag>Why us</Tag>
           <h2 className={secHead}>WHY SPOK</h2>
           <h2 className={`${secHead}`}>
@@ -654,7 +501,7 @@ export default function SocialMediaLanding() {
           </h2>
         </div>
 
-        <div className="reveal-stagger grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
           {whySpok.map((w) => (
             <Card key={w.title} className="p-6">
               <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -673,13 +520,13 @@ export default function SocialMediaLanding() {
       {/* ──────────────────────── BUILT FOR ─────────────────────────────────── */}
       <section className="container mt-24">
         {/* Heading */}
-        <div className="reveal-up mb-16 text-center">
+        <div className="mb-16 text-center">
           <Tag>Ideal fit</Tag>
           <h2 className={secHead}>BUILT FOR</h2>
         </div>
 
         {/* Grid */}
-        <div className="reveal-stagger grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-3 gap-5">
           {builtFor.map((b) => (
             <div
               key={b.label}
@@ -747,215 +594,255 @@ export default function SocialMediaLanding() {
   );
 }
 
+// ── Graphs: static inline SVG (rendered on the server) ─────────────────────────
+
 function LeadGrowthGraph() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    const W = rect.width,
-      H = rect.height;
-    const pL = 44,
-      pR = 16,
-      pT = 16,
-      pB = 36;
-    const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-    const before = [8, 10, 9, 12, 11, 13, 14, 13, 15, 14, 16, 17];
-    const after = [8, 10, 9, 18, 28, 41, 58, 72, 89, 108, 131, 158];
-    const maxV = 160;
-    const xS = (i: number) => pL + (i / 11) * (W - pL - pR);
-    const yS = (v: number) => pT + (1 - v / maxV) * (H - pT - pB);
-    [0, 40, 80, 120, 160].forEach((g) => {
-      const y = yS(g);
-      ctx.strokeStyle = "rgba(0,0,0,0.05)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(pL, y);
-      ctx.lineTo(W - pR, y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(0,0,0,0.3)";
-      ctx.font = "10px sans-serif";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`${g}K`, pL - 5, y);
-    });
-    months.forEach((m, i) => {
-      if (i % 2 !== 0) return;
-      ctx.fillStyle = "rgba(0,0,0,0.3)";
-      ctx.font = "10px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText(m, xS(i), H - pB + 6);
-    });
-    // Before line
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = "rgba(0,0,0,0.2)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    before.forEach((v, i) => {
-      const x = xS(i),
-        y = yS(v);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    ctx.setLineDash([]);
-    // After fill
-    const grad = ctx.createLinearGradient(0, pT, 0, H - pB);
-    grad.addColorStop(0, "rgba(222,15,63,0.15)");
-    grad.addColorStop(1, "rgba(222,15,63,0)");
-    ctx.beginPath();
-    after.forEach((v, i) => {
-      const x = xS(i),
-        y = yS(v);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.lineTo(xS(11), H - pB);
-    ctx.lineTo(xS(0), H - pB);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-    // After line
-    ctx.strokeStyle = "#de0f3f";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    after.forEach((v, i) => {
-      const x = xS(i),
-        y = yS(v);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    // Annotation
-    const ax = xS(3),
-      ay = yS(18);
-    ctx.strokeStyle = "rgba(222,15,63,0.35)";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(ax, ay - 8);
-    ctx.lineTo(ax, pT + 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#de0f3f";
-    ctx.font = "bold 9px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.fillText("Spok starts", ax, pT + 3);
-    // End dot
-    ctx.beginPath();
-    ctx.arc(xS(11), yS(158), 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#de0f3f";
-    ctx.fill();
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }, []);
+  const W = 400,
+    H = 220;
+  const pL = 44,
+    pR = 16,
+    pT = 16,
+    pB = 36;
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  const before = [8, 10, 9, 12, 11, 13, 14, 13, 15, 14, 16, 17];
+  const after = [8, 10, 9, 18, 28, 41, 58, 72, 89, 108, 131, 158];
+  const maxV = 160;
+  const xS = (i: number) => pL + (i / 11) * (W - pL - pR);
+  const yS = (v: number) => pT + (1 - v / maxV) * (H - pT - pB);
+  const path = (arr: number[]) =>
+    arr
+      .map(
+        (v, i) =>
+          `${i === 0 ? "M" : "L"}${xS(i).toFixed(1)} ${yS(v).toFixed(1)}`,
+      )
+      .join(" ");
+  const areaPath = `${path(after)} L${xS(11).toFixed(1)} ${H - pB} L${xS(0).toFixed(1)} ${H - pB} Z`;
+  const ax = xS(3);
+  const ay = yS(18);
+
   return (
-    <canvas
-      ref={canvasRef}
-      style={{ width: "100%", height: "100%", display: "block" }}
-    />
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-full block"
+      role="img"
+      aria-label="Chart: monthly leads before versus with Spok Digital"
+    >
+      <defs>
+        <linearGradient id="leadFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(222,15,63,0.15)" />
+          <stop offset="100%" stopColor="rgba(222,15,63,0)" />
+        </linearGradient>
+      </defs>
+
+      {[0, 40, 80, 120, 160].map((g) => (
+        <g key={g}>
+          <line
+            x1={pL}
+            x2={W - pR}
+            y1={yS(g)}
+            y2={yS(g)}
+            stroke="rgba(0,0,0,0.05)"
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
+          <text
+            x={pL - 5}
+            y={yS(g)}
+            textAnchor="end"
+            dominantBaseline="middle"
+            fontSize={10}
+            fill="rgba(0,0,0,0.3)"
+            fontFamily="sans-serif"
+          >
+            {g}K
+          </text>
+        </g>
+      ))}
+
+      {months.map(
+        (m, i) =>
+          i % 2 === 0 && (
+            <text
+              key={m}
+              x={xS(i)}
+              y={H - pB + 6}
+              textAnchor="middle"
+              dominantBaseline="hanging"
+              fontSize={10}
+              fill="rgba(0,0,0,0.3)"
+              fontFamily="sans-serif"
+            >
+              {m}
+            </text>
+          ),
+      )}
+
+      {/* Before line */}
+      <path
+        d={path(before)}
+        fill="none"
+        stroke="rgba(0,0,0,0.2)"
+        strokeWidth={1.5}
+        strokeDasharray="5 4"
+      />
+
+      {/* After fill + line */}
+      <path d={areaPath} fill="url(#leadFill)" />
+      <path d={path(after)} fill="none" stroke="#de0f3f" strokeWidth={2} />
+
+      {/* Annotation */}
+      <line
+        x1={ax}
+        x2={ax}
+        y1={ay - 8}
+        y2={pT + 2}
+        stroke="rgba(222,15,63,0.35)"
+        strokeWidth={1}
+        strokeDasharray="3 3"
+      />
+      <text
+        x={ax}
+        y={pT + 3}
+        textAnchor="middle"
+        dominantBaseline="hanging"
+        fontSize={9}
+        fontWeight="bold"
+        fill="#de0f3f"
+        fontFamily="sans-serif"
+      >
+        Spok starts
+      </text>
+
+      {/* End dot */}
+      <circle
+        cx={xS(11)}
+        cy={yS(158)}
+        r={4}
+        fill="#de0f3f"
+        stroke="#fff"
+        strokeWidth={2}
+      />
+    </svg>
   );
 }
 
 function EngagementGraph() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    const W = rect.width,
-      H = rect.height;
-    const platforms = [
-      "Instagram",
-      "LinkedIn",
-      "TikTok",
-      "YouTube",
-      "X / Twitter",
-    ];
-    const spok = [6.8, 5.2, 9.4, 7.1, 4.3];
-    const avgRate = [1.9, 1.1, 3.2, 2.4, 0.9];
-    const pL = 72,
-      pR = 36,
-      pT = 10,
-      pB = 24;
-    const maxV = 11;
-    const rowH = (H - pT - pB) / platforms.length;
-    const barH = rowH * 0.28;
-    const xS = (v: number) => pL + (v / maxV) * (W - pL - pR);
-    [0, 3, 6, 9].forEach((g) => {
-      const x = xS(g);
-      ctx.strokeStyle = "rgba(0,0,0,0.05)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(x, pT);
-      ctx.lineTo(x, H - pB);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(0,0,0,0.3)";
-      ctx.font = "10px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText(`${g}%`, x, H - pB + 4);
-    });
-    platforms.forEach((p, i) => {
-      const cy = pT + i * rowH + rowH / 2;
-      ctx.fillStyle = "rgba(0,0,0,0.35)";
-      ctx.font = "10px sans-serif";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.fillText(p, pL - 6, cy);
-      // Industry avg bar
-      const aW = xS(avgRate[i]) - pL;
-      ctx.fillStyle = "rgba(0,0,0,0.08)";
-      ctx.beginPath();
-      ctx.roundRect(pL, cy + 1, aW, barH, 2);
-      ctx.fill();
-      // Spok bar
-      const sW = xS(spok[i]) - pL;
-      ctx.fillStyle = "#de0f3f";
-      ctx.beginPath();
-      ctx.roundRect(pL, cy - barH - 1, sW, barH, 2);
-      ctx.fill();
-      // Value label
-      ctx.fillStyle = "#de0f3f";
-      ctx.font = "bold 10px sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`${spok[i]}%`, pL + sW + 4, cy - barH / 2 - 1);
-    });
-  }, []);
+  const W = 400,
+    H = 220;
+  const platforms = [
+    "Instagram",
+    "LinkedIn",
+    "TikTok",
+    "YouTube",
+    "X / Twitter",
+  ];
+  const spok = [6.8, 5.2, 9.4, 7.1, 4.3];
+  const avgRate = [1.9, 1.1, 3.2, 2.4, 0.9];
+  const pL = 72,
+    pR = 36,
+    pT = 10,
+    pB = 24;
+  const maxV = 11;
+  const rowH = (H - pT - pB) / platforms.length;
+  const barH = rowH * 0.28;
+  const xS = (v: number) => pL + (v / maxV) * (W - pL - pR);
+
   return (
-    <canvas
-      ref={canvasRef}
-      style={{ width: "100%", height: "100%", display: "block" }}
-    />
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-full block"
+      role="img"
+      aria-label="Chart: average engagement rate by platform, Spok Digital versus industry average"
+    >
+      {[0, 3, 6, 9].map((g) => (
+        <g key={g}>
+          <line
+            x1={xS(g)}
+            x2={xS(g)}
+            y1={pT}
+            y2={H - pB}
+            stroke="rgba(0,0,0,0.05)"
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
+          <text
+            x={xS(g)}
+            y={H - pB + 4}
+            textAnchor="middle"
+            dominantBaseline="hanging"
+            fontSize={10}
+            fill="rgba(0,0,0,0.3)"
+            fontFamily="sans-serif"
+          >
+            {g}%
+          </text>
+        </g>
+      ))}
+
+      {platforms.map((p, i) => {
+        const cy = pT + i * rowH + rowH / 2;
+        const aW = xS(avgRate[i]) - pL;
+        const sW = xS(spok[i]) - pL;
+        return (
+          <g key={p}>
+            <text
+              x={pL - 6}
+              y={cy}
+              textAnchor="end"
+              dominantBaseline="middle"
+              fontSize={10}
+              fill="rgba(0,0,0,0.35)"
+              fontFamily="sans-serif"
+            >
+              {p}
+            </text>
+            {/* Industry avg bar */}
+            <rect
+              x={pL}
+              y={cy + 1}
+              width={aW}
+              height={barH}
+              rx={2}
+              fill="rgba(0,0,0,0.08)"
+            />
+            {/* Spok bar */}
+            <rect
+              x={pL}
+              y={cy - barH - 1}
+              width={sW}
+              height={barH}
+              rx={2}
+              fill="#de0f3f"
+            />
+            {/* Value label */}
+            <text
+              x={pL + sW + 4}
+              y={cy - barH / 2 - 1}
+              textAnchor="start"
+              dominantBaseline="middle"
+              fontSize={10}
+              fontWeight="bold"
+              fill="#de0f3f"
+              fontFamily="sans-serif"
+            >
+              {spok[i]}%
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
