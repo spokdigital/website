@@ -8,8 +8,7 @@ import Button from "./SecondaryButton";
 import MobileMenu from "./MobileMenu";
 
 export const menu = [
-  { title: "Home", link: "/" },
-  { title: "Shopify Dev", link: "/shopify" },
+  { title: "Shopify", link: "/shopify" },
   { title: "Services", link: "/services", hasSubmenu: true },
   { title: "Portfolio", link: "/Portfolio" },
   { title: "Blogs", link: "/blogs" },

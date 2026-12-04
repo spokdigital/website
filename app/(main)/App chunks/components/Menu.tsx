@@ -94,7 +94,7 @@ const SlideTabs = ({
         setPosition({
           left: activePosition.left,
           width: activePosition.width,
-          opacity: 1,
+          opacity: activePosition.width ? 1 : 0,
         });
       }}
       className={`relative mx-auto font-medium z-999 ${
@@ -357,7 +357,7 @@ const ServicesTab = ({
               <div className="p-3 grid grid-cols-2 gap-1.5">
                 {serviceItems.map((s) => (
                   <Link
-                  href={s.href}
+                    href={s.href}
                     key={s.name}
                     onClick={() => setOpen(false)}
                     onMouseEnter={() => setHovered(s.name)}

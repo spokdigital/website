@@ -13,8 +13,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 
 const menu = [
-  { title: "Home", link: "/" },
-  { title: "Shopify Dev", link: '/shopify' },
+  { title: "Shopify", link: '/shopify' },
   { title: "Services", isServices: true },
   { title: "Blog", link: "/blogs" },
   { title: "Portfolio", link: "/Portfolio" },
