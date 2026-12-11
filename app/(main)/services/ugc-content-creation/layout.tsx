@@ -1,6 +1,7 @@
 // app/(main)/services/ugc-content-creation/layout.tsx
 // Adjust PATH to this page's real URL.
 import type { Metadata } from "next";
+import { ugcFaqs } from "./_components/faqs"; // ADDED: FAQ data for FAQPage schema
 
 const SITE_URL = "https://www.spok.digital";
 const PATH = "/services/ugc-content-creation";
@@ -83,6 +84,16 @@ const structuredData = {
           item: URL,
         },
       ],
+    },
+    // ADDED: FAQPage, built from the same data rendered on the page
+    {
+      "@type": "FAQPage",
+      "@id": `${URL}#faq`,
+      mainEntity: ugcFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
   ],
 };

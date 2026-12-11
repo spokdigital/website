@@ -1,6 +1,7 @@
-// app/(main)/services/social-media-marketing/layout.tsx
+// app/(main)/services/smm/layout.tsx
 // Adjust PATH to this page's real URL.
 import type { Metadata } from "next";
+import { smmFaqs } from "./_components/faqs"; // ADDED: FAQ data for FAQPage schema
 
 const SITE_URL = "https://www.spok.digital";
 const PATH = "/services/smm";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "Spok Digital",
     type: "website",
     locale: "en_AE",
-     
+
   },
   twitter: {
     card: "summary_large_image",
@@ -82,6 +83,16 @@ const structuredData = {
           item: URL,
         },
       ],
+    },
+    // ADDED: FAQPage, built from the same data rendered on the page
+    {
+      "@type": "FAQPage",
+      "@id": `${URL}#faq`,
+      mainEntity: smmFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
   ],
 };

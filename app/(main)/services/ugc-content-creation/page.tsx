@@ -1,4 +1,5 @@
 import Link from "next/link";
+import UgcSeoContent from "./_components/UgcSeoContent";
 import {
   ArrowRight,
   TrendingUp,
@@ -560,6 +561,7 @@ export default function SocialMediaLanding() {
           ))}
         </div>
       </section>
+      <UgcSeoContent />
       <div className="container pb-20 mt-20">
         <div className="p-10 lg:p-16 w-full bg-linear-to-tr from-red-400 to-red-600 text-slate-100 rounded-2xl relative overflow-hidden">
           <div className="relative z-10">
