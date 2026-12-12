@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SeoExtraContent from "./_components/SeoExtraContent";
 import {
   ArrowRight,
   TrendingUp,
@@ -526,6 +527,7 @@ export default function SeoLanding({ faqs }: { faqs: Faq[] }) {
           ))}
         </div>
       </section>
+      <SeoExtraContent />
 
       {/* ──────────────────────── BUILT FOR ─────────────────────────────────── */}
       <section className="container mt-24">
