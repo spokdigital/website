@@ -61,7 +61,7 @@ export const serviceItems = [
 ];
 
 const Menu = ({
-  menu = [{ title: "Home", link: "/" }],
+  menu = [{ title: "D2C Growth", link: "/" }],
   className,
 }: {
   className?: string;
