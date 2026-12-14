@@ -33,11 +33,6 @@ const page = () => {
       {/* 8. Portfolio — show the work, prove the claims */}
       <ProjectsHorizontalScroll />
 
-      {/* 9. Testimonials — peer validation before asking for money */}
-
-      {/* 10. Pricing — present offer once trust is fully built */}
-      <PricingSection />
-
       {/* 11. CTA banner — urgency nudge before the form */}
 
       {/* 12. Booking form — final conversion action */}

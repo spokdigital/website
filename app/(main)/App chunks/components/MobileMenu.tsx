@@ -14,6 +14,7 @@ import { ChevronDown } from "lucide-react";
 
 const menu = [
   { title: "D2C Growth", link: '/' },
+  { title: "Business Accelerator", link: '/business-accelerator' },
   { title: "Shopify", link: '/shopify' },
   { title: "Services", isServices: true },
   { title: "Blog", link: "/blogs" },

@@ -6,8 +6,9 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 import BookCallButton from "../comps/book-a-call";
 const navLinks = [
   { label: "Home", link: "/" },
-  { label: "Services", link: "/" },
-  { label: "About", link: "/About" },
+  { label: "Business Accelerator", link: "/business-accelerator" },
+  { label: "Shopify", link: "/shopify" },
+  { label: "About", link: "/about" },
   { label: "Contact", link: "/contact" },
 ];
 const socials = [

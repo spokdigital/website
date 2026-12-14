@@ -9,6 +9,7 @@ import MobileMenu from "./MobileMenu";
 
 export const menu = [
   { title: "D2C Growth", link: '/' },
+  { title: "Business Accelerator", link: '/business-accelerator' },
   { title: "Shopify", link: "/shopify" },
   { title: "Services", link: "/services", hasSubmenu: true },
   { title: "Portfolio", link: "/Portfolio" },

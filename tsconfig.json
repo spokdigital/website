@@ -28,7 +28,7 @@
     "app/(main)/App chunks/components/MDXEditor.js",
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    "app/website-landing"
+    "app/business-accelerator"
   ],
   "exclude": ["node_modules"]
 }
