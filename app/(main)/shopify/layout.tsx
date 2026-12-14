@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "Shopify Development Agency UAE | Store Design & Development";
 const DESCRIPTION =
-  "Build a high-converting Shopify store with Spok Digital. Get custom Shopify development, store migration, Shopify Plus solutions and conversion-focused design in UAE.";
+  "Build a high-converting Shopify store with Spok Digital: custom development, store migration, Shopify Plus and conversion-focused design in the UAE.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -155,9 +155,9 @@ const Page = () => {
                 <div className="mt-10">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <motion.article className="flex justify-center lg:justify-start items-center text-slate-950 gap-3">
+                      <h1 className="flex justify-center lg:justify-start items-center text-slate-950 gap-3">
                         {["Contact", "Us"].map((text, index) => (
-                          <motion.h1
+                          <motion.span
                             key={index}
                             transition={{
                               delay: index * 0.1,
@@ -167,12 +167,12 @@ const Page = () => {
                             viewport={{ once: true }}
                             initial={{ opacity: 0, y: 100 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-5xl lg:text-6xl leading-[100%] font-Grostek font-semibold tracking-tight wrap-break-word"
+                            className="inline-block text-5xl lg:text-6xl leading-[100%] font-Grostek font-semibold tracking-tight wrap-break-word"
                           >
                             {text}
-                          </motion.h1>
+                          </motion.span>
                         ))}
-                      </motion.article>
+                      </h1>
                       <p className="mt-3">
                         At Spok Digital, we&apos;re here to help you elevate
                         your brand and reach your business goals. Whether

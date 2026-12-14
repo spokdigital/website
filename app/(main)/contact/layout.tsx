@@ -7,7 +7,7 @@ const URL = `${SITE_URL}${PATH}`;
 const TITLE =
   "Contact Spok Digital | Shopify & Digital Marketing Agency in Dubai";
 const DESCRIPTION =
-  "Get in touch with Spok Digital in Business Bay, Dubai. Talk to our team about Shopify development, web design, SEO and performance marketing, or book a free strategy call.";
+  "Contact Spok Digital in Business Bay, Dubai about Shopify development, web design, SEO and performance marketing, or book a free strategy call.";
 
 export const metadata: Metadata = {
   title: TITLE,

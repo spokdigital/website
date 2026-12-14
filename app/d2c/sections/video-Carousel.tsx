@@ -13,7 +13,7 @@ const slides = [
   [1, "img-1.png"],
   [2, "img-2.png"],
   [3, "vid-3.png"],
-  [4, "img-4.png"],
+  [4, "vid-4.png"],
   [5, "img-5.png"],
   [7, "img-7.png"],
   [8, "vid-6.png"],

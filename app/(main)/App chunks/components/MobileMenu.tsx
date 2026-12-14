@@ -147,7 +147,7 @@ interface HamburgerIconProps {
 const HamburgerIcon: React.FC<HamburgerIconProps> = ({ isOpen, toggle }) => {
   return (
     <button
-      onClick={toggle}
+      onClick={toggle} 
       aria-label={isOpen ? "Close menu" : "Open menu"}
       className="relative z-99999 flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
     >

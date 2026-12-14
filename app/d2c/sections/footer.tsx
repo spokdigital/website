@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Home", link: "/" },
   { label: "Business Accelerator", link: "/business-accelerator" },
   { label: "Shopify", link: "/shopify" },
-  { label: "About", link: "/about" },
+  { label: "Portfolio", link: "/Portfolio" },
   { label: "Contact", link: "/contact" },
 ];
 const socials = [

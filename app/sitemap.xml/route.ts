@@ -8,7 +8,6 @@ export const revalidate = 0
 
 const staticRoutes = [
     { route: '', priority: 1 },
-    { route: '/about', priority: 0.7 },
     { route: '/contact', priority: 0.7 },
     { route: '/blogs', priority: 0.7 },
     { route: '/shopify', priority: 0.7 },

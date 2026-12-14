@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import Menu from "./Menu";
+import Menu, { serviceItems } from "./Menu";
 import Button from "./SecondaryButton";
 import MobileMenu from "./MobileMenu";
 
@@ -85,11 +85,20 @@ export default function NavBar() {
               Menu ▾
             </summary>
             <nav className="absolute right-0 mt-2 flex w-56 flex-col gap-3 rounded-lg bg-white p-4 text-black shadow-lg">
-              {menu.map((item) => (
-                <Link key={item.link} href={item.link}>
-                  {item.title}
-                </Link>
-              ))}
+              {/* "Services" has no page of its own, so list each service instead */}
+              {menu.map((item) =>
+                item.hasSubmenu ? (
+                  serviceItems.map((s) => (
+                    <Link key={s.href} href={s.href}>
+                      {s.name}
+                    </Link>
+                  ))
+                ) : (
+                  <Link key={item.link} href={item.link}>
+                    {item.title}
+                  </Link>
+                ),
+              )}
               <Link href="/contact">Contact us</Link>
             </nav>
           </details>

@@ -8,7 +8,7 @@ const URL = `${SITE_URL}${PATH}`;
 
 const TITLE = "SEO Services in Dubai & UAE | Rank Higher, Get More Leads";
 const DESCRIPTION =
-  "Spok Digital delivers SEO services in Dubai and the UAE: technical SEO, content, local SEO and link building that turn Google rankings into inbound leads. Get a free SEO audit.";
+  "SEO services in Dubai and the UAE: technical SEO, content, local SEO and link building that turn Google rankings into leads. Get a free SEO audit.";
 
 export const metadata: Metadata = {
   title: TITLE,

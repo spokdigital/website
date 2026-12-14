@@ -10,7 +10,7 @@ const Logo = ({
 }) => {
   return (
     <Link href="/">
-      <div className={`w-[180px] ${className}`}>
+      <div className={`w-[180px] ${className ?? ""}`}>
         <img src={source} alt="Logo" />
       </div>
     </Link>
