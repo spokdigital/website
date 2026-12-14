@@ -24,6 +24,7 @@ const LIGHT_PAGES = [
   "/contact",
   "/book-a-demo",
   "/shopify",
+  "/business-accelerator"
 ];
 const LIGHT_PREFIXES = ["/services", "/d2c", "/website-landing", "/blogs/"];
 
