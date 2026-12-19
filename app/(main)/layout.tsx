@@ -12,9 +12,9 @@ const SITE_URL = "https://www.spok.digital";
 const PATH = "/";
 const URL = `${SITE_URL}${PATH}`;
 
-const TITLE = "Shopify Development Agency UAE | Store Design & Development";
+const TITLE = "D2C Marketing Agency Dubai for Shopify Brands | SPOK Digital";
 const DESCRIPTION =
-  "High-converting Shopify stores by Spok Digital: custom Shopify development, store migration, Shopify Plus and conversion-focused design in the UAE.";
+  "Dubai D2C agency scaling Shopify brands with Meta, Google and TikTok ads, video creatives and stores that convert. Book your free strategy call.";
 
 export const metadata: Metadata = {
   title: TITLE,

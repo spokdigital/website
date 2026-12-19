@@ -5,7 +5,7 @@ import SmoothScrollProvider from "@/components/ui/Smooth-Scroll-Provider";
 export const metadata: Metadata = {
   // Makes relative image paths (blog og:image etc.) absolute on the live domain, not localhost
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spok.digital"),
-  title: "D2C Growth & Digital Marketing Agency in UAE | Spok Digital",
+  title: "Business Growth Accelerator for UAE Startups | Spok Digital",
   description:
     "Scale your brand with Spok Digital, a UAE-based growth agency offering performance marketing, SEO, web development and creative solutions.",
 };
